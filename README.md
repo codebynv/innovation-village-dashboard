@@ -244,3 +244,13 @@ Innovation Village is not just a collection of workflows —
 it is a unified AI-driven automation framework engineered for scalable operational intelligence.
 
 The system demonstrates how conversational AI, structured automation, and real-time analytics can converge into a cohesive multi-agent ecosystem.
+
+## Workflow reliability checklist
+
+For each automation path, verify the hand-off between the conversational agent, n8n workflow, Google Sheets data layer, and dashboard:
+
+1. Validate required input fields before triggering an automation.
+2. Make the workflow outcome explicit for success, validation failure, and downstream service failure.
+3. Avoid creating duplicate rows when a request is retried.
+4. Keep the dashboard aligned with the latest persisted data rather than an optimistic, unconfirmed result.
+5. Log enough context to trace a failed run without exposing API keys or private user data.
