@@ -254,3 +254,15 @@ For each automation path, verify the hand-off between the conversational agent, 
 3. Avoid creating duplicate rows when a request is retried.
 4. Keep the dashboard aligned with the latest persisted data rather than an optimistic, unconfirmed result.
 5. Log enough context to trace a failed run without exposing API keys or private user data.
+
+## Automation retry and failure handling
+
+For workflows that call external services or update operational records, treat retries as a normal execution path:
+
+- Validate the payload before invoking an agent or downstream workflow.
+- Use a stable request identifier where a retry could otherwise create duplicate records or send duplicate messages.
+- Separate transient service failures from invalid input so only retryable failures are retried.
+- Record the workflow execution identifier and failed step for troubleshooting.
+- Confirm the dashboard reflects persisted results after a workflow finishes; do not treat a successful trigger as proof that every downstream step completed.
+
+Keep logs useful for debugging while excluding credentials and unnecessary personal data.
