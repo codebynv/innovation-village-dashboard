@@ -266,3 +266,13 @@ For workflows that call external services or update operational records, treat r
 - Confirm the dashboard reflects persisted results after a workflow finishes; do not treat a successful trigger as proof that every downstream step completed.
 
 Keep logs useful for debugging while excluding credentials and unnecessary personal data.
+
+## Agent tool-contract review
+
+For each agent-to-workflow integration, keep the tool boundary explicit:
+
+- Define required fields, optional fields, and accepted value formats for every action.
+- Reject unsupported operations before calling a downstream service.
+- Return structured success and error results so the orchestrator can choose the next step reliably.
+- Keep agent instructions separate from authorization checks; the workflow must enforce permissions itself.
+- Test ambiguous requests and missing data to ensure the agent asks for clarification instead of guessing.
