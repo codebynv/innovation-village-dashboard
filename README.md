@@ -276,3 +276,7 @@ For each agent-to-workflow integration, keep the tool boundary explicit:
 - Return structured success and error results so the orchestrator can choose the next step reliably.
 - Keep agent instructions separate from authorization checks; the workflow must enforce permissions itself.
 - Test ambiguous requests and missing data to ensure the agent asks for clarification instead of guessing.
+
+## Workflow observability notes
+
+For each automation workflow, document its trigger, required inputs, expected output, and failure state. Keep execution status and error details visible so an operator can distinguish a completed run from a partially processed one.
