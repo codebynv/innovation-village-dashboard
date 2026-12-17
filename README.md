@@ -280,3 +280,7 @@ For each agent-to-workflow integration, keep the tool boundary explicit:
 ## Workflow observability notes
 
 For each automation workflow, document its trigger, required inputs, expected output, and failure state. Keep execution status and error details visible so an operator can distinguish a completed run from a partially processed one.
+
+## Operational dashboard data checks
+
+For each dashboard metric, document its source record, aggregation rule, and refresh behavior. Compare displayed totals with the persisted workflow results, and make empty, delayed, or failed data retrieval states clear to the operator.
