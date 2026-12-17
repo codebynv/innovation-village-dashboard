@@ -284,3 +284,7 @@ For each automation workflow, document its trigger, required inputs, expected ou
 ## Operational dashboard data checks
 
 For each dashboard metric, document its source record, aggregation rule, and refresh behavior. Compare displayed totals with the persisted workflow results, and make empty, delayed, or failed data retrieval states clear to the operator.
+
+## Operational dashboard data checks
+
+For each dashboard metric, document its source record, aggregation rule, and refresh behavior. Compare displayed totals with the persisted workflow results, and make empty, delayed, or failed data retrieval states clear to the operator.
