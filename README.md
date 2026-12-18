@@ -288,3 +288,7 @@ For each dashboard metric, document its source record, aggregation rule, and ref
 ## Operational dashboard data checks
 
 For each dashboard metric, document its source record, aggregation rule, and refresh behavior. Compare displayed totals with the persisted workflow results, and make empty, delayed, or failed data retrieval states clear to the operator.
+
+## Workflow idempotency review
+
+Identify workflow steps that may be retried after a timeout. Use stable identifiers or persisted execution state to prevent duplicate side effects, and verify that a retry returns the existing result instead of creating a second record.
