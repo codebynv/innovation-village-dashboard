@@ -292,3 +292,14 @@ For each dashboard metric, document its source record, aggregation rule, and ref
 ## Workflow idempotency review
 
 Identify workflow steps that may be retried after a timeout. Use stable identifiers or persisted execution state to prevent duplicate side effects, and verify that a retry returns the existing result instead of creating a second record.
+
+## Agent handoff contract
+
+A multi-agent workflow is easier to inspect when each handoff has a clear contract:
+
+- State the requested task and the expected output shape.
+- Pass only the context the receiving agent needs for that task.
+- Identify which agent or workflow owns the next action.
+- Return a structured outcome that distinguishes success, partial completion, and failure.
+- Include a concise reason when a task cannot be completed.
+- Keep the dashboard's displayed status aligned with the latest recorded workflow outcome.
