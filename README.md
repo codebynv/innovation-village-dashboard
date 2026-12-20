@@ -303,3 +303,14 @@ A multi-agent workflow is easier to inspect when each handoff has a clear contra
 - Return a structured outcome that distinguishes success, partial completion, and failure.
 - Include a concise reason when a task cannot be completed.
 - Keep the dashboard's displayed status aligned with the latest recorded workflow outcome.
+
+## Workflow retry policy
+
+Retries should recover transient failures without creating duplicate business actions:
+
+- Identify which failure categories are safe to retry and which require human review.
+- Use a bounded retry count and a clear delay strategy.
+- Reuse a stable operation identifier when retrying the same request.
+- Record each attempt and its outcome for workflow inspection.
+- Stop retrying when the underlying input is invalid or authorization is missing.
+- Surface the final outcome in the dashboard instead of leaving a task in a permanent loading state.
