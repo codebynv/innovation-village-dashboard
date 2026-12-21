@@ -314,3 +314,14 @@ Retries should recover transient failures without creating duplicate business ac
 - Record each attempt and its outcome for workflow inspection.
 - Stop retrying when the underlying input is invalid or authorization is missing.
 - Surface the final outcome in the dashboard instead of leaving a task in a permanent loading state.
+
+## Workflow observability checklist
+
+Make workflow execution understandable without inspecting every internal step:
+
+- Assign a trace or execution identifier to each run.
+- Record start time, completion time, and the final outcome.
+- Capture the step that failed and a concise error category.
+- Distinguish a workflow waiting for input from one that is actively processing.
+- Avoid logging secrets or unnecessary personal data in execution details.
+- Provide enough context for an operator to locate the related run from the dashboard.
