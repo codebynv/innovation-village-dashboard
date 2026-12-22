@@ -325,3 +325,8 @@ Make workflow execution understandable without inspecting every internal step:
 - Distinguish a workflow waiting for input from one that is actively processing.
 - Avoid logging secrets or unnecessary personal data in execution details.
 - Provide enough context for an operator to locate the related run from the dashboard.
+
+
+## Workflow Versioning and Auditability
+
+Record a workflow definition version with each execution so historical runs remain explainable after a workflow changes. Capture the actor, timestamp, action, and relevant status transition in activity history. Keep audit records read-only to ordinary workflow users.
