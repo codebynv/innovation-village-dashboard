@@ -330,3 +330,8 @@ Make workflow execution understandable without inspecting every internal step:
 ## Workflow Versioning and Auditability
 
 Record a workflow definition version with each execution so historical runs remain explainable after a workflow changes. Capture the actor, timestamp, action, and relevant status transition in activity history. Keep audit records read-only to ordinary workflow users.
+
+
+## Queue and Backpressure Handling
+
+For asynchronous workflow steps, define queue limits and behavior when consumers fall behind. Expose pending, processing, completed, and failed counts, and make retry behavior bounded. Ensure that a stalled downstream step does not silently create an unbounded backlog.
