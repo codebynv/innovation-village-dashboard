@@ -335,3 +335,8 @@ Record a workflow definition version with each execution so historical runs rema
 ## Queue and Backpressure Handling
 
 For asynchronous workflow steps, define queue limits and behavior when consumers fall behind. Expose pending, processing, completed, and failed counts, and make retry behavior bounded. Ensure that a stalled downstream step does not silently create an unbounded backlog.
+
+
+## Permission-Aware Activity Feed
+
+Apply the same access rules to activity history that protect the underlying workflow records. Do not expose private task names, comments, or user details in dashboard feeds to people who cannot view the source item. Test the feed with multiple roles and verify both visible entries and aggregate counts.
