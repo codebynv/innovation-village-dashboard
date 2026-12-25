@@ -340,3 +340,8 @@ For asynchronous workflow steps, define queue limits and behavior when consumers
 ## Permission-Aware Activity Feed
 
 Apply the same access rules to activity history that protect the underlying workflow records. Do not expose private task names, comments, or user details in dashboard feeds to people who cannot view the source item. Test the feed with multiple roles and verify both visible entries and aggregate counts.
+
+
+## Workflow Retry Idempotency
+
+Design retryable workflow actions so repeating the same request does not create duplicate records or side effects. Use a stable operation identifier, check whether the action has already completed, and preserve the original result for safe retries. Test both a timeout after success and a retry after a genuine failure.
