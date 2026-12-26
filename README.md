@@ -345,3 +345,8 @@ Apply the same access rules to activity history that protect the underlying work
 ## Workflow Retry Idempotency
 
 Design retryable workflow actions so repeating the same request does not create duplicate records or side effects. Use a stable operation identifier, check whether the action has already completed, and preserve the original result for safe retries. Test both a timeout after success and a retry after a genuine failure.
+
+
+## Workflow Cancellation Semantics
+
+Treat cancellation as an explicit workflow outcome rather than silently deleting an in-progress run. Record who requested cancellation, the reason, and the final state; prevent new steps from starting after cancellation is accepted. Handle already-running steps safely and make partial completion visible in the dashboard.
