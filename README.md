@@ -350,3 +350,8 @@ Design retryable workflow actions so repeating the same request does not create 
 ## Workflow Cancellation Semantics
 
 Treat cancellation as an explicit workflow outcome rather than silently deleting an in-progress run. Record who requested cancellation, the reason, and the final state; prevent new steps from starting after cancellation is accepted. Handle already-running steps safely and make partial completion visible in the dashboard.
+
+
+## Event Schema Versioning
+
+Give workflow events an explicit schema version so consumers can interpret payloads safely as fields evolve. Keep changes backward-compatible where possible, define migration behavior for breaking changes, and monitor consumers that still use older versions. Include representative old and new payloads in compatibility tests.
