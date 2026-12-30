@@ -355,3 +355,8 @@ Treat cancellation as an explicit workflow outcome rather than silently deleting
 ## Event Schema Versioning
 
 Give workflow events an explicit schema version so consumers can interpret payloads safely as fields evolve. Keep changes backward-compatible where possible, define migration behavior for breaking changes, and monitor consumers that still use older versions. Include representative old and new payloads in compatibility tests.
+
+
+## Stale Workflow Status Detection
+
+Identify workflow runs whose status has not changed within an expected interval. Distinguish a legitimately long-running step from a stalled run using step-level activity and heartbeat information. Surface the last update time and provide a clear investigation path instead of silently marking the workflow as failed.
