@@ -360,3 +360,8 @@ Give workflow events an explicit schema version so consumers can interpret paylo
 ## Stale Workflow Status Detection
 
 Identify workflow runs whose status has not changed within an expected interval. Distinguish a legitimately long-running step from a stalled run using step-level activity and heartbeat information. Surface the last update time and provide a clear investigation path instead of silently marking the workflow as failed.
+
+
+## Dashboard Filter Persistence
+
+Keep filter state predictable when users navigate between dashboard views or refresh the page. Persist only appropriate filter values, provide a clear reset action, and ensure the displayed counts and records use the same filter criteria. Test combinations of date, status, and owner filters for consistent results.
