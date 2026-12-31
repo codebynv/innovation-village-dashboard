@@ -365,3 +365,8 @@ Identify workflow runs whose status has not changed within an expected interval.
 ## Dashboard Filter Persistence
 
 Keep filter state predictable when users navigate between dashboard views or refresh the page. Persist only appropriate filter values, provide a clear reset action, and ensure the displayed counts and records use the same filter criteria. Test combinations of date, status, and owner filters for consistent results.
+
+
+## Workflow Run Comparison
+
+Allow operators to compare two workflow runs using the same workflow definition and a consistent set of step metrics. Highlight differences in duration, outcome, and retry count without hiding missing or skipped steps. Include run identifiers and timestamps so comparisons can be traced back to their source.
