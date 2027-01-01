@@ -370,3 +370,8 @@ Keep filter state predictable when users navigate between dashboard views or ref
 ## Workflow Run Comparison
 
 Allow operators to compare two workflow runs using the same workflow definition and a consistent set of step metrics. Highlight differences in duration, outcome, and retry count without hiding missing or skipped steps. Include run identifiers and timestamps so comparisons can be traced back to their source.
+
+
+## Workflow Run Retention Policy
+
+Define how long workflow run details, logs, and summaries remain available for operational review. Keep retention rules consistent with audit and troubleshooting needs, and distinguish archived history from active runs in dashboard queries. Ensure cleanup jobs are bounded, observable, and do not remove records that are still referenced by an investigation.
